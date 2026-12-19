@@ -1,0 +1,72 @@
+name: Mobile E2E (Cypress)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  devices:
+    name: ${{ matrix.device }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [pixel7, galaxys9, iphone15, iphonese, ipadpro11]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install and run Cypress
+        uses: cypress-io/github-action@v6
+        with:
+          start: npm run demo:serve
+          wait-on: 'http://127.0.0.1:4173'
+          command: npx cypress run --expose device=${{ matrix.device }}
+
+      - run: npm run typecheck
+
+      - name: Upload screenshots
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots-${{ matrix.device }}
+          path: cypress/screenshots
+          if-no-files-found: ignore
+          retention-days: 14
+
+  breakpoints:
+    name: screen-size sweep
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install and run Cypress
+        uses: cypress-io/github-action@v6
+        with:
+          start: npm run demo:serve
+          wait-on: 'http://127.0.0.1:4173'
+          command: npm run cy:desktop
+
+      - name: Upload screenshots
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots-breakpoints
+          path: cypress/screenshots
+          if-no-files-found: ignore
+          retention-days: 14

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ShopLite – Mobile Demo</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div id="offline-banner" role="status" hidden>You are offline. Changes will sync when you reconnect.</div>
+
+    <header class="site-header">
+      <a class="logo" href="/">ShopLite</a>
+
+      <button
+        id="menu-toggle"
+        class="icon-btn"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="main-nav"
+      >
+        <span aria-hidden="true">☰</span>
+      </button>
+
+      <nav id="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="#featured">Featured</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a class="cart" href="#products">
+        <span aria-hidden="true">🛒</span>
+        <span class="sr-only">Cart:</span>
+        <span id="cart-count" data-testid="cart-count">0</span>
+      </a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>Shop smarter on any screen</h1>
+        <p>A tiny responsive storefront used to demonstrate mobile test automation.</p>
+        <p id="device-info" data-testid="device-info" aria-live="off"></p>
+      </section>
+
+      <section id="featured" aria-labelledby="featured-title">
+        <h2 id="featured-title">Featured</h2>
+        <div id="carousel" class="carousel" role="region" aria-label="Featured items" tabindex="0">
+          <article class="slide" data-index="0"><h3>Wireless Earbuds</h3><p>Up to 30h battery.</p></article>
+          <article class="slide" data-index="1"><h3>Smart Watch</h3><p>Track your day.</p></article>
+          <article class="slide" data-index="2"><h3>Power Bank</h3><p>20,000 mAh fast charge.</p></article>
+          <article class="slide" data-index="3"><h3>Phone Stand</h3><p>Foldable and light.</p></article>
+        </div>
+        <p id="carousel-status" data-testid="carousel-status" role="status">Slide 1 of 4</p>
+      </section>
+
+      <section id="products" aria-labelledby="products-title">
+        <h2 id="products-title">Products</h2>
+        <ul id="product-grid" class="grid" data-testid="product-grid"></ul>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact us</h2>
+        <form id="contact-form" novalidate>
+          <div class="field">
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required />
+            <p class="error" id="name-error" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required />
+            <p class="error" id="email-error" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" />
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" required></textarea>
+            <p class="error" id="message-error" role="alert" hidden></p>
+          </div>
+          <button class="btn primary" type="submit">Send message</button>
+          <p id="form-success" data-testid="form-success" role="status" hidden>Thanks! We will reply soon.</p>
+        </form>
+      </section>
+
+      <section id="stores" aria-labelledby="stores-title">
+        <h2 id="stores-title">Find a store</h2>
+        <button id="locate" class="btn" type="button">Find stores near me</button>
+        <p id="location-result" data-testid="location-result" role="status"></p>
+      </section>
+    </main>
+
+    <dialog id="quick-view" aria-labelledby="quick-view-title">
+      <h2 id="quick-view-title">Quick view</h2>
+      <p id="quick-view-body"></p>
+      <button id="quick-view-close" class="btn" type="button">Close</button>
+    </dialog>
+
+    <footer class="site-footer"><p>© ShopLite demo</p></footer>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

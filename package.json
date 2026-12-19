@@ -1,0 +1,57 @@
+{
+  "name": "cypress-mobile-automation",
+  "version": "1.0.0",
+  "description": "Mobile web test automation with Cypress: device profiles, touch interactions, responsive and accessibility checks.",
+  "scripts": {
+    "demo:serve": "node demo-app/server.mjs",
+    "cy:open": "cypress open",
+    "cy:pixel7": "cypress run --expose device=pixel7",
+    "cy:galaxys9": "cypress run --expose device=galaxys9",
+    "cy:iphone15": "cypress run --expose device=iphone15",
+    "cy:iphonese": "cypress run --expose device=iphonese",
+    "cy:ipadpro11": "cypress run --expose device=ipadpro11",
+    "cy:desktop": "cypress run --expose device=desktop --spec cypress/e2e/responsive-breakpoints.cy.ts",
+    "cy:all": "run-s -c cy:pixel7 cy:galaxys9 cy:iphone15 cy:iphonese cy:ipadpro11 cy:desktop",
+    "test": "start-server-and-test demo:serve http://127.0.0.1:4173 \"npm run cy:all\"",
+    "test:android": "start-server-and-test demo:serve http://127.0.0.1:4173 \"run-s -c cy:pixel7 cy:galaxys9\"",
+    "test:ios": "start-server-and-test demo:serve http://127.0.0.1:4173 \"run-s -c cy:iphone15 cy:iphonese\"",
+    "test:tablet": "start-server-and-test demo:serve http://127.0.0.1:4173 \"npm run cy:ipadpro11\"",
+    "test:mobile": "start-server-and-test demo:serve http://127.0.0.1:4173 \"run-s -c cy:pixel7 cy:galaxys9 cy:iphone15 cy:iphonese\"",
+    "test:smoke": "start-server-and-test demo:serve http://127.0.0.1:4173 \"cypress run --expose device=pixel7,grepTags=@smoke\"",
+    "test:pixel7": "start-server-and-test demo:serve http://127.0.0.1:4173 \"npm run cy:pixel7\"",
+    "test:galaxys9": "start-server-and-test demo:serve http://127.0.0.1:4173 \"npm run cy:galaxys9\"",
+    "test:iphone15": "start-server-and-test demo:serve http://127.0.0.1:4173 \"npm run cy:iphone15\"",
+    "test:iphonese": "start-server-and-test demo:serve http://127.0.0.1:4173 \"npm run cy:iphonese\"",
+    "test:ipadpro11": "start-server-and-test demo:serve http://127.0.0.1:4173 \"npm run cy:ipadpro11\"",
+    "test:ui": "start-server-and-test demo:serve http://127.0.0.1:4173 cy:open",
+    "browsers:install": "cypress install",
+    "typecheck": "tsc -p tsconfig.json && tsc -p cypress/tsconfig.json"
+  },
+  "keywords": [
+    "cypress",
+    "mobile",
+    "qa",
+    "test-automation",
+    "typescript",
+    "responsive",
+    "accessibility"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@cypress/grep": "^7.0.0",
+    "@testing-library/cypress": "^10.1.3",
+    "@types/node": "^26.6.12",
+    "axe-core": "^4.14.1",
+    "cypress": "^15.21.2",
+    "cypress-axe": "^1.7.0",
+    "dotenv": "^18.0.10",
+    "npm-run-all2": "^9.1.0",
+    "start-server-and-test": "^3.0.13",
+    "typescript": "5.9"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": [
+      "ES2022",
+      "dom"
+    ],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "esModuleInterop": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "types": [
+      "cypress",
+      "node",
+      "@testing-library/cypress",
+      "cypress-axe",
+      "@cypress/grep"
+    ]
+  },
+  "include": [
+    "**/*.ts"
+  ]
+}
