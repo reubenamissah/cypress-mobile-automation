@@ -59,7 +59,7 @@ Be clear about these limits when you describe the project:
 
 ## Getting started
 
-Requires Node.js 20+.
+Requires Node.js 22.22.2+, 24.15+ or 26+.
 
 ```bash
 npm install
